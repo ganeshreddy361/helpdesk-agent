@@ -1,0 +1,49 @@
+llms:
+  nim_llm:
+    _type: nim
+    model_name: nvidia/nemotron-3.5-lightning-30b-a3b
+    temperature: 0.0
+    max_tokens: 1024
+    chat_template_kwargs:
+      enable_thinking: false
+
+function_groups:
+  helpdesk:
+    _type: mcp_client
+    server:
+      transport: streamable-http
+      url: "http://localhost:9901/mcp"
+
+workflow:
+  _type: tool_calling_agent
+  llm_name: nim_llm
+  tool_names: [helpdesk]
+  verbose: true
+
+eval:
+  general:
+    output_dir: ./eval_output
+    max_concurrency: 1
+    dataset:
+      _type: json
+      file_path: data/eval.json
+    profiler:
+      compute_llm_metrics: true
+      bottleneck_analysis:
+        enable_nested_stack: true
+  evaluators:
+    accuracy:
+      _type: tunable_rag_evaluator
+      llm_name: nim_llm
+      default_scoring: true
+      judge_llm_prompt: >
+        Score from 0 to 1 how well the generated answer matches the expected answer.
+    tool_use:
+      _type: trajectory
+      llm_name: nim_llm
+    runtime:
+      _type: avg_workflow_runtime
+    llm_latency:
+      _type: avg_llm_latency
+    llm_calls:
+      _type: avg_num_llm_calls

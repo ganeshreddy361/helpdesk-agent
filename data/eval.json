@@ -1,0 +1,5 @@
+[
+  {"id": 1, "question": "How often do passwords expire?", "answer": "Every 90 days."},
+  {"id": 2, "question": "How long does VPN access take?", "answer": "Within 1 working day."},
+  {"id": 3, "question": "When are laptops replaced?", "answer": "Every 4 years, or earlier if hardware fails."}
+]

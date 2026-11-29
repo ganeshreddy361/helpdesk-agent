@@ -1,0 +1,7 @@
+nvidia-nat[langchain,mcp,eval,profiler]==1.9.0
+openai
+fastapi
+uvicorn
+httpx
+pytest
+sqlalchemy[asyncio]

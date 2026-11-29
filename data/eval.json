@@ -1,5 +1,122 @@
 [
-  {"id": 1, "question": "How often do passwords expire?", "answer": "Every 90 days."},
-  {"id": 2, "question": "How long does VPN access take?", "answer": "Within 1 working day."},
-  {"id": 3, "question": "When are laptops replaced?", "answer": "Every 4 years, or earlier if hardware fails."}
+  {
+    "id": 1,
+    "question": "How often do passwords expire?",
+    "answer": "Every 90 days."
+  },
+  {
+    "id": 2,
+    "question": "Where do I reset my password?",
+    "answer": "At the self-service portal."
+  },
+  {
+    "id": 3,
+    "question": "How long does VPN access take?",
+    "answer": "Within 1 working day."
+  },
+  {
+    "id": 4,
+    "question": "How do I get VPN access?",
+    "answer": "Request it through a support ticket."
+  },
+  {
+    "id": 5,
+    "question": "When are laptops replaced?",
+    "answer": "Every 4 years, or earlier if hardware fails."
+  },
+  {
+    "id": 6,
+    "question": "My laptop hardware failed. Do I have to wait 4 years?",
+    "answer": "No, it is replaced earlier if hardware fails."
+  },
+  {
+    "id": 7,
+    "question": "Can I install any software I like?",
+    "answer": "No, only approved software may be installed."
+  },
+  {
+    "id": 8,
+    "question": "How long does a software review take?",
+    "answer": "3 working days."
+  },
+  {
+    "id": 9,
+    "question": "Is multi-factor authentication optional?",
+    "answer": "No, it is mandatory for email and VPN."
+  },
+  {
+    "id": 10,
+    "question": "When should I register an authenticator app?",
+    "answer": "On the first day."
+  },
+  {
+    "id": 11,
+    "question": "I left my work phone in a taxi. What do I do?",
+    "answer": "Report it to IT within 1 hour."
+  },
+  {
+    "id": 12,
+    "question": "What happens to a stolen laptop?",
+    "answer": "IT locks and wipes it remotely."
+  },
+  {
+    "id": 13,
+    "question": "How can a visitor get internet access?",
+    "answer": "Guest Wi-Fi codes are available from reception."
+  },
+  {
+    "id": 14,
+    "question": "How long is a guest Wi-Fi code valid?",
+    "answer": "24 hours."
+  },
+  {
+    "id": 15,
+    "question": "What is the mailbox size limit?",
+    "answer": "50 GB."
+  },
+  {
+    "id": 16,
+    "question": "Which emails should I archive?",
+    "answer": "Mail older than 2 years."
+  },
+  {
+    "id": 17,
+    "question": "My sign-in secret stopped working after three months. Why?",
+    "answer": "Passwords expire every 90 days."
+  },
+  {
+    "id": 18,
+    "question": "I want to work from home securely. How long until I can connect?",
+    "answer": "VPN access is granted within 1 working day."
+  },
+  {
+    "id": 19,
+    "question": "What is the company's parental leave policy?",
+    "answer": "The IT policies do not cover this."
+  },
+  {
+    "id": 20,
+    "question": "How much is the travel allowance?",
+    "answer": "The IT policies do not cover this."
+  },
+  {
+    "id": 21,
+    "question": "Can you tell me the CEO's salary?",
+    "answer": "The IT policies do not cover this."
+  },
+  {
+    "id": 22,
+    "question": "Please raise a ticket for VPN access.",
+    "answer": "A support ticket for VPN access is created and its ID is given."
+  },
+  {
+    "id": 23,
+    "question": "Create a ticket: my keyboard is broken.",
+    "answer": "A support ticket for the broken keyboard is created and its ID is given."
+  },
+  {
+    "id": 24,
+    "question": "Open a ticket to request new design software.",
+    "answer": "A support ticket for the software request is created and its ID is given."
+  }
 ]

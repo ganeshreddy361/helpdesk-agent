@@ -26,6 +26,12 @@ Ask a question:
 Tests: `pytest -q`. Evaluation (MCP server running): `nat eval --config_file configs/eval.yml`
 
 ## Limitations
-- Sample policy data, keyword search, tickets held in memory.
+- Sample policy data and tickets held in memory. Search uses Nemotron embeddings and falls back to keywords.
 - No authentication. A learning project, not production software.
 - NeMo Agent Toolkit is deprecated (October 2026), so a migration is planned work.
+
+## More
+- [File notes](docs/NOTES.md)
+- [GPU lab](docs/GPU_LAB.md) (written, not yet run)
+
+Status: in progress. Not yet measured against live NVIDIA models.

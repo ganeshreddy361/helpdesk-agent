@@ -7,7 +7,8 @@ from app.mcp_server import create_ticket, search_policies
 client = TestClient(app)
 
 
-def test_search_finds_policy():
+def test_search_finds_policy(monkeypatch):
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     assert "90 days" in search_policies("When do passwords expire?")
 
 

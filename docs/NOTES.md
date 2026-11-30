@@ -17,4 +17,4 @@ Run the evaluation, then add a `system_prompt` under `workflow` telling the agen
 answer only from the policies and to say when they do not cover a question.
 
 ## Results
-Not yet measured against a real model.
+See the Results section of the README.

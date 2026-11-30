@@ -34,4 +34,16 @@ Tests: `pytest -q`. Evaluation (MCP server running): `nat eval --config_file con
 - [File notes](docs/NOTES.md)
 - [GPU lab](docs/GPU_LAB.md) (written, not yet run)
 
-Status: in progress. Not yet measured against live NVIDIA models.
+Status: in progress. GPU lab not yet run.
+
+## Results
+Measured 30 November 2026, Nemotron 3.5 Lightning (hosted NIM), 24 questions.
+
+| Measure | Result |
+| --- | --- |
+| Answer accuracy (0-1) | 0.96 |
+| Tool use (0-1) | 0.93 |
+| Average time per question | 2.5 s |
+| Average model calls per question | 2.08 |
+
+The same model answers and grades, on sample data, so treat scores as indicative.

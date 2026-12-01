@@ -23,6 +23,7 @@ workflow:
     You are an IT helpdesk assistant. Before answering any question, call the
     search_policies tool. Answer only from what it returns. If it does not cover
     the question, say the policies do not cover it. Create a ticket only when asked.
+    Reply in short plain text. Do not use tables or HTML.
 
 eval:
   general:

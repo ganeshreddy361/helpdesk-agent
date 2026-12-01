@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Helpdesk</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#16181d; --quiet:#626875; --line:#dde0e6; --accent:#2563c9; --on:#fff; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --card:#1e2126; --ink:#eceef2; --quiet:#a2a8b4; --line:#343842; --accent:#7aa7f5; --on:#0d1117; --bad:#ff9a92; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:720px; height:100dvh; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  h1 { font-size:1.3rem; margin:0; }
+  p.sub { margin:0; color:var(--quiet); font-size:.9rem; }
+  #log { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:4px 0; }
+  .msg { max-width:85%; padding:10px 14px; border-radius:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .user { align-self:flex-end; background:var(--accent); color:var(--on); }
+  .bot { align-self:flex-start; background:var(--card); border:1px solid var(--line); }
+  .error { color:var(--bad); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  button { font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:6px 12px; }
+  button:disabled { opacity:.5; cursor:default; }
+  form { display:flex; gap:8px; }
+  input { flex:1; min-width:0; font:inherit; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  #send { background:var(--accent); color:var(--on); border-color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>IT Helpdesk</h1>
+    <p class="sub">Ask about IT policies or request a ticket. Each question is answered on its own.</p>
+  </header>
+  <div id="log" role="log" aria-live="polite">
+    <div class="msg bot">Hello. How can I help?</div>
+  </div>
+  <div class="chips">
+    <button type="button" class="chip">How often do passwords expire?</button>
+    <button type="button" class="chip">How long does VPN access take?</button>
+    <button type="button" class="chip">What is the parental leave policy?</button>
+  </div>
+  <form id="form">
+    <input id="question" aria-label="Your question" placeholder="Type your question" minlength="3" maxlength="2000" autocomplete="off" required>
+    <button id="send">Send</button>
+  </form>
+</main>
+<script>
+  const log = document.getElementById("log");
+  const form = document.getElementById("form");
+  const input = document.getElementById("question");
+  const buttons = document.querySelectorAll("button");
+  let busy = false;
+
+  // Text is only ever added as text, never as HTML, so answers cannot inject scripts.
+  function setText(el, text) {
+    el.textContent = "";
+    text.split(/\*\*(.+?)\*\*/g).forEach((part, i) => {
+      const node = i % 2 ? document.createElement("strong") : document.createElement("span");
+      node.textContent = part;
+      el.appendChild(node);
+    });
+  }
+
+  function add(kind, text) {
+    const el = document.createElement("div");
+    el.className = "msg " + kind;
+    setText(el, text);
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  async function ask(question) {
+    if (busy || question.length < 3) return;
+    busy = true;
+    buttons.forEach(b => b.disabled = true);
+    add("user", question);
+    const reply = add("bot", "Thinking…");
+    input.value = "";
+    try {
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ question })
+      });
+      if (!res.ok) {
+        throw new Error(res.status === 502
+          ? "The agent is unavailable. Check that the tools server and nat serve are running, then try again."
+          : "The request failed (" + res.status + ").");
+      }
+      setText(reply, (await res.json()).answer);
+    } catch (err) {
+      reply.classList.add("error");
+      setText(reply, err instanceof TypeError ? "Cannot reach the server. Is uvicorn running?" : err.message);
+    } finally {
+      busy = false;
+      buttons.forEach(b => b.disabled = false);
+      log.scrollTop = log.scrollHeight;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", e => { e.preventDefault(); ask(input.value.trim()); });
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => ask(c.textContent)));
+</script>
+</body>
+</html>

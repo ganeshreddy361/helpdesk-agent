@@ -1,11 +1,14 @@
 """Public API. Forwards questions to the agent served by `nat serve`."""
 import os
+from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 AGENT_URL = os.getenv("AGENT_URL", "http://localhost:8001")
+PAGE = Path(__file__).parent / "static" / "index.html"
 app = FastAPI(title="IT Helpdesk Agent")
 
 
@@ -22,6 +25,11 @@ async def ask_agent(question: str) -> str:
 
 def get_agent():
     return ask_agent
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(PAGE)
 
 
 @app.get("/health")

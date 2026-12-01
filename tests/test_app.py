@@ -32,3 +32,9 @@ def test_agent_down():
 
 def test_rejects_empty():
     assert client.post("/ask", json={"question": ""}).status_code == 422
+
+
+def test_home_page():
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "IT Helpdesk" in r.text

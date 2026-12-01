@@ -19,7 +19,9 @@ Then, each in its own terminal (with the environment activated; `nat serve` also
     nat serve --config_file configs/workflow.yml --port 8001
     uvicorn app.api:app --port 8080
 
-Ask a question:
+Open http://localhost:8080 for the chat page.
+
+Or ask from the terminal:
 
     curl -X POST localhost:8080/ask -H 'content-type: application/json' -d '{"question": "How long does VPN access take?"}'
 
